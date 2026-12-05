@@ -1,0 +1,16 @@
+# FaceAuth 初始化脚本
+# 此文件应添加到 device/your_vendor/your_device/init.rc 或作为单独文件引入
+
+# FaceAuth 应用启动时的配置
+on boot
+    # 启用人脸识别广播
+    setprop persist.sys.face_auth.broadcast.enabled 1
+
+    # 设置拍照参数
+    setprop persist.sys.face_auth.camera.resolution 1920x1080
+    setprop persist.sys.face_auth.camera.flash 0
+
+# 允许 FaceAuth 应用在前台服务中运行相机
+on property:init.svc.zygote=running
+    # 预热相机 HAL
+    setprop sys.camera.face_auth_mode 1

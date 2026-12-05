@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <!-- 内部存储 -->
+    <files-path name="internal_files" path="." />
+
+    <!-- 内部缓存 -->
+    <cache-path name="internal_cache" path="." />
+</paths>
